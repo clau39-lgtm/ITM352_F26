@@ -34,6 +34,7 @@ def create_app():
     app = Flask(__name__)
     app.secret_key = os.environ.get("FLASK_SECRET_KEY") or os.urandom(32)
 
+    # Home route
     @app.route("/", methods=["GET", "POST"])
     def home():
         saved_player = session.get("recent_player")
@@ -125,6 +126,7 @@ def create_app():
             matches=matches,
         )
 
+    # Champion Usage route
     @app.route("/champion-usage")
     def champion_usage():
         form = session.get("recent_player")

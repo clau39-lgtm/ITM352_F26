@@ -203,5 +203,32 @@ def create_app():
             boards_analyzed=boards_analyzed,
             match_ids=match_ids,
         )
+ #reads patchNotes.json and sends its data to patch_notes.html
+    @app.route("/patch_notes")
+    def patch_notes():
+        notes_path = Path(app.root_path) / "patchNotes.json"
+
+        with notes_path.open("r", encoding="utf-8") as file:
+            patch_notes = json.load(file)
+
+        selected_version = request.args.get("version")
+        if selected_version:
+            selected_patch = next(
+                (
+                    patch
+                    for patch in patch_notes
+                    if patch.get("version") == selected_version
+                ),
+                None,
+            )
+        else:
+            selected_patch = patch_notes[0] if patch_notes else None
+
+        return render_template(
+            "patch_notes.html",
+            patch_notes=patch_notes,
+            selected_patch=selected_patch,
+            selected_version=selected_version,
+        )
 
     return app

@@ -74,7 +74,7 @@ def calculate_champion_usage(matches):
         "champions": champions,
     }
 
-
+# Parse command-line arguments.
 def parse_arguments():
     parser = argparse.ArgumentParser(
         description="Calculate TFT champion usage from a player's recent matches."

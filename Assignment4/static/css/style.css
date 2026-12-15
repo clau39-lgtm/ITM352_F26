@@ -550,6 +550,101 @@ details ul {
     object-fit: cover;
 }
 
+.champion-image-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: help;
+}
+
+.champion-image-trigger:hover {
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+}
+
+.champion-image-trigger img {
+    display: block;
+    width: 30px;
+    height: 30px;
+    border: 1px solid rgba(241, 199, 91, 0.42);
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.usage-champion .champion-image-trigger img {
+    width: 42px;
+    height: 42px;
+    border-width: 2px;
+}
+
+.champion-preview {
+    position: fixed;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 1rem;
+    width: min(360px, calc(100vw - 1rem));
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(20, 13, 39, 0.98);
+    box-shadow: var(--shadow);
+    pointer-events: auto;
+}
+
+.champion-preview[hidden] {
+    display: none;
+}
+
+.champion-preview-image {
+    width: 112px;
+    height: 112px;
+    border: 2px solid rgba(241, 199, 91, 0.65);
+    border-radius: 8px;
+    background: #0d091d;
+    object-fit: cover;
+}
+
+.champion-preview-content {
+    min-width: 0;
+}
+
+.champion-preview-name {
+    margin: 0 0 0.5rem;
+    font-size: 1.1rem;
+}
+
+.champion-preview dl {
+    display: grid;
+    gap: 0.28rem;
+    margin: 0;
+    font-size: 0.75rem;
+}
+
+.champion-preview dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.6rem;
+}
+
+.champion-preview dt {
+    color: var(--muted);
+}
+
+.champion-preview dd {
+    margin: 0;
+    color: var(--text);
+    font-weight: 700;
+    text-align: right;
+}
+
 .chart-label span {
     overflow: hidden;
     font-size: 0.82rem;
@@ -704,6 +799,52 @@ tbody tr:last-child td {
     color: var(--text);
 }
 
+.video-section {
+    margin-top: 1.25rem;
+}
+
+.video-section h2 {
+    margin-bottom: 0.5rem;
+}
+
+.video-section-intro {
+    color: var(--muted);
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.video-card {
+    min-width: 0;
+    padding: 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(10, 7, 22, 0.55);
+}
+
+.video-card h3 {
+    margin-bottom: 0.75rem;
+}
+
+.video-card iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 8px;
+    background: #0d091d;
+}
+
+.video-card a {
+    display: inline-block;
+    margin-top: 0.65rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
 .guide-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -811,6 +952,7 @@ tbody tr:last-child td {
     .match-grid,
     .stats,
     .visualizer-grid,
+    .video-grid,
     .guide-grid,
     .guide-index,
     .tips-grid {

@@ -30,10 +30,58 @@
 
         <nav class="guide-index content-card" aria-label="Guide sections">
             <p class="eyebrow">Start here</p>
+            <a href="#video-tutorials">Video tutorials</a>
             {% for section in guide_sections %}
                 <a href="#guide-{{ loop.index }}">{{ loop.index }}. {{ section.title }}</a>
             {% endfor %}
         </nav>
+
+        <section class="video-section content-card" id="video-tutorials"
+                 aria-labelledby="video-tutorials-heading">
+            <p class="eyebrow">Watch and learn</p>
+            <h2 id="video-tutorials-heading">Video tutorials</h2>
+            <p class="video-section-intro">
+                Watch these videos alongside the written beginner lessons.
+            </p>
+            <div class="video-grid">
+                <article class="video-card">
+                    <h3>How to play Teamfight Tactics</h3>
+                    <iframe
+                        src="https://www.youtube-nocookie.com/embed/SP20lQatN2c"
+                        title="TFT beginner tutorial 1"
+                        loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen></iframe>
+                    <a href="https://www.youtube.com/watch?v=SP20lQatN2c"
+                       target="_blank" rel="noopener noreferrer">Open on YouTube</a>
+                </article>
+                <article class="video-card">
+                    <h3>The 5 Steps in Teamfight Tactics</h3>
+                    <iframe
+                        src="https://www.youtube-nocookie.com/embed/7ew1DLCBbR0"
+                        title="TFT beginner tutorial 2"
+                        loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen></iframe>
+                    <a href="https://www.youtube.com/watch?v=7ew1DLCBbR0"
+                       target="_blank" rel="noopener noreferrer">Open on YouTube</a>
+                </article>
+                <article class="video-card">
+                    <h3>Beginners Guide to Set 19 Teamfight Tactics</h3>
+                    <iframe
+                        src="https://www.youtube-nocookie.com/embed/-O-m1dNGMcY"
+                        title="TFT beginner tutorial 3"
+                        loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen></iframe>
+                    <a href="https://www.youtube.com/watch?v=-O-m1dNGMcY"
+                       target="_blank" rel="noopener noreferrer">Open on YouTube</a>
+                </article>
+            </div>
+        </section>
 
         <section class="guide-grid" aria-label="Beginner guide lessons">
             {% for section in guide_sections %}

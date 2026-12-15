@@ -1,5 +1,25 @@
 <!doctype html>
 <html lang="en">
+{% macro champion_image_preview(champion) %}
+    {% if champion.details.image_url %}
+        <button class="champion-image-trigger"
+                type="button"
+                aria-label="Preview stats for {{ champion.details.name }}"
+                aria-describedby="champion-preview"
+                data-name="{{ champion.details.name }}"
+                data-image="{{ champion.details.image_url }}"
+                data-boards="{{ champion.boards_using }}"
+                data-matches="{{ champion.matches_using }}"
+                data-average="{{ champion.average_boards_per_match }}"
+                data-board-rate="{{ champion.board_usage_percent }}%"
+                data-match-rate="{{ champion.match_usage_percent }}%">
+            <img src="{{ champion.details.image_url }}"
+                 alt=""
+                 loading="lazy"
+                 onerror="this.parentElement.hidden=true">
+        </button>
+    {% endif %}
+{% endmacro %}
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -51,12 +71,7 @@
                             {% for champion in usage[:10] %}
                                 <div class="chart-row">
                                     <div class="chart-label">
-                                        {% if champion.details.image_url %}
-                                            <img src="{{ champion.details.image_url }}"
-                                                 alt=""
-                                                 loading="lazy"
-                                                 onerror="this.hidden=true">
-                                        {% endif %}
+                                        {{ champion_image_preview(champion) }}
                                         <span>{{ champion.details.name }}</span>
                                     </div>
                                     <div class="chart-track"
@@ -82,12 +97,7 @@
                             {% for champion in usage_by_match[:10] %}
                                 <div class="chart-row">
                                     <div class="chart-label">
-                                        {% if champion.details.image_url %}
-                                            <img src="{{ champion.details.image_url }}"
-                                                 alt=""
-                                                 loading="lazy"
-                                                 onerror="this.hidden=true">
-                                        {% endif %}
+                                        {{ champion_image_preview(champion) }}
                                         <span>{{ champion.details.name }}</span>
                                     </div>
                                     <div class="chart-track"
@@ -123,11 +133,7 @@
                                     <th scope="row">
                                         <div class="usage-champion">
                                             {% if champion.details.image_url %}
-                                                <img src="{{ champion.details.image_url }}"
-                                                     alt="{{ champion.details.name }}"
-                                                     loading="lazy"
-                                                     onerror="this.hidden=true; this.nextElementSibling.hidden=false">
-                                                <span class="usage-fallback" hidden>{{ champion.details.name }}</span>
+                                                {{ champion_image_preview(champion) }}
                                             {% else %}
                                                 <span class="usage-fallback">{{ champion.details.name }}</span>
                                             {% endif %}
@@ -149,7 +155,21 @@
                     Match rate = matches with the champion / matches sampled.
                 </p>
             </section>
+            <aside class="champion-preview" id="champion-preview" hidden aria-live="polite">
+                <img class="champion-preview-image" alt="">
+                <div class="champion-preview-content">
+                    <h2 class="champion-preview-name"></h2>
+                    <dl>
+                        <div><dt>Boards using</dt><dd data-stat="boards"></dd></div>
+                        <div><dt>Matches with champion</dt><dd data-stat="matches"></dd></div>
+                        <div><dt>Average boards per match</dt><dd data-stat="average"></dd></div>
+                        <div><dt>Board usage rate</dt><dd data-stat="board-rate"></dd></div>
+                        <div><dt>Match usage rate</dt><dd data-stat="match-rate"></dd></div>
+                    </dl>
+                </div>
+            </aside>
         {% endif %}
     </main>
+    <script src="{{ url_for('static', filename='js/champion-preview.js') }}" defer></script>
 </body>
 </html>

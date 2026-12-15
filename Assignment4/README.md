@@ -23,10 +23,15 @@ match IDs from the TFT Match API, fetches each match payload, and calculates
 champion usage across all player boards. It reports both board usage
 (boards featuring a champion divided by all boards sampled) and match usage
 (matches featuring a champion divided by all matches sampled).
+Hover over a champion image (or focus it with the keyboard) to see a larger
+image and its board and match usage statistics.
 
 After a successful player lookup, the app remembers that Riot ID, region, and
 match count for the current browser session. Open `/champion-usage` to calculate
 usage for that player without entering the Riot ID again.
+
+The Beginner's Guide includes three embedded YouTube tutorials alongside its
+written lessons.
 
 ## Champion usage
 
